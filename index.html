@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Математика — это просто!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>МАТЕМАТИКА — ЭТО ПРОСТО!</h1>
+        <p>Твой помощник в мире математики</p>
+    </header>
+
+    <main>
+        <section id="home">
+            <h2>Привет, математик!</h2>
+            <p>Выбирай тему и начинай учиться.</p>
+
+            <div class="topics">
+                <button class="topic" onclick="openTopic('combinatorics')">
+                    <span class="topic-number">01</span>
+                    <h3>Комбинаторика</h3>
+                    <p>Учимся считать варианты</p>
+                </button>
+
+                <button class="topic" onclick="openTopic('divisibility')">
+                    <span class="topic-number">02</span>
+                    <h3>Делимость</h3>
+                    <p>Изучаем свойства чисел</p>
+                </button>
+
+                <button class="topic" onclick="openTopic('gcdlcm')">
+                    <span class="topic-number">03</span>
+                    <h3>НОД и НОК</h3>
+                    <p>Находим общие делители и кратные</p>
+                </button>
+
+                <button class="topic" onclick="openTopic('motion')">
+                    <span class="topic-number">04</span>
+                    <h3>Задачи на движение</h3>
+                    <p>Скорость, время и расстояние</p>
+                </button>
+            </div>
+        </section>
+
+        <section id="topic-page" hidden>
+    <button class="back-button" onclick="goHome()">
+        ← На главную
+    </button>
+
+    <div class="topic-content">
+        <div id="topic-number"></div>
+        <h2 id="topic-title"></h2>
+        <p id="topic-description"></p>
+
+        <div id="topic-message" class="topic-message">
+            <h3>Скоро здесь начнётся обучение!</h3>
+            <p>Мы подготовим теорию, примеры и интересные задания.</p>
+        </div>
+
+        <!-- Учебный модуль по комбинаторике -->
+
+        <section id="combinatorics-learning" hidden>
+
+            <div class="lesson-card">
+                <h3>1. Что такое комбинаторика?</h3>
+                <p>
+                    Комбинаторика — это раздел математики,
+                    который помогает находить количество
+                    возможных вариантов.
+                </p>
+                <p>
+                    Например, у нас есть 3 футболки и
+                    2 пары брюк. Сколько разных комплектов
+                    одежды можно составить?
+                </p>
+            </div>
+
+            <div class="lesson-card">
+                <h3>2. Правило умножения</h3>
+                <p>
+                    Если первое действие можно выполнить
+                    несколькими способами, а второе —
+                    несколькими способами, то общее
+                    количество вариантов равно произведению
+                    этих чисел.
+                </p>
+
+                <div class="formula">
+                    Количество вариантов = a × b
+                </div>
+
+                <p>
+                    В нашем примере:
+                    3 футболки × 2 пары брюк = 6 комплектов.
+                </p>
+            </div>
+
+<div class="lesson-card">
+    <h3>3. Разберём пример</h3>
+    <p>
+        У Маши есть 3 футболки: красная,
+        синяя и зелёная.
+        А ещё 2 юбки: чёрная и белая.
+    </p>
+    <p>
+        Каждую футболку можно сочетать
+        с каждой юбкой.
+    </p>
+
+    <div class="example-result">
+        <strong>3 × 2 = 6</strong>
+        <p>Ответ: 6 разных комплектов.</p>
+    </div>
+</div>
+
+<div class="lesson-card">
+    <h3>Наглядная схема: все возможные комплекты</h3>
+    <p>Посмотри, какие сочетания можно составить:</p>
+
+    <div class="combination-grid">
+        <div>🔴 Красная футболка + ⚫ Чёрная юбка</div>
+        <div>🔴 Красная футболка + ⚪ Белая юбка</div>
+        <div>🔵 Синяя футболка + ⚫ Чёрная юбка</div>
+        <div>🔵 Синяя футболка + ⚪ Белая юбка</div>
+        <div>🟢 Зелёная футболка + ⚫ Чёрная юбка</div>
+        <div>🟢 Зелёная футболка + ⚪ Белая юбка</div>
+    </div>
+
+    <div class="formula">Получилось 6 разных комплектов!</div>
+</div>
+
+<div class="lesson-card">
+    <h3>Выбери уровень сложности</h3>
+    <p>Начни с простых задач и постепенно повышай уровень!</p>
+
+    <div class="level-buttons">
+        <button class="level-button active"
+            onclick="selectLevel('easy', this)">
+            🌱 Новичок
+        </button>
+
+        <button class="level-button"
+            onclick="selectLevel('medium', this)">
+            ⭐ Уверенный математик
+        </button>
+
+        <button class="level-button"
+            onclick="selectLevel('hard', this)">
+            🏆 Профи
+        </button>
+    </div>
+</div>
+
+<div class="lesson-card quiz-card">
+    <h3>4. Проверь свои знания!</h3>
+    <p id="quiz-progress">Задание 1 из 3</p>
+
+    <h3 id="quiz-question"></h3>
+
+    <div id="quiz-answers" class="quiz-answers"></div>
+
+    <p id="quiz-feedback" aria-live="polite"></p>
+
+    <button id="next-question" class="action-button"
+        onclick="nextQuestion()" hidden>
+        Следующее задание →
+    </button>
+
+    <div id="quiz-result" hidden>
+        <h3>Тренировка завершена!</h3>
+        <p id="quiz-score"></p>
+        <button class="action-button"
+            onclick="restartQuiz()">
+            Пройти ещё раз
+        </button>
+    </div>
+</div>
+
+</section>
+        <section id="divisibility-learning" hidden>
+
+    <div class="lesson-card">
+        <h2>📘 Что такое делимость?</h2>
+
+        <p>
+            Одно число делится на другое без остатка, если при делении
+            получается целое число.
+        </p>
+
+        <div class="formula">
+            12 : 3 = 4
+        </div>
+
+        <p>
+            Значит, 12 делится на 3 без остатка.
+            А вот 13 на 3 без остатка не делится:
+        </p>
+
+        <div class="formula">
+            13 : 3 = 4 (ост. 1)
+        </div>
+
+        <p><strong>Запомни два важных понятия:</strong></p>
+
+        <ul>
+            <li><strong>Делитель</strong> — число, на которое делят без остатка.</li>
+            <li><strong>Кратное</strong> — число, которое делится на другое без остатка.</li>
+        </ul>
+
+        <div class="example-result">
+            Например, 4 — делитель числа 20, а 20 — кратное числа 4.
+        </div>
+    </div>
+
+    <div class="lesson-card">
+        <h2>🔍 Признаки делимости</h2>
+
+        <p>
+            Не обязательно выполнять деление! Часто можно определить,
+            делится ли число, просто посмотрев на его запись.
+        </p>
+
+        <div class="table-wrapper">
+            <table class="divisibility-table">
+                <tr>
+                    <th>На что делится?</th>
+                    <th>Признак делимости</th>
+                    <th>Пример</th>
+                </tr>
+                <tr>
+                    <td>На 2</td>
+                    <td>Последняя цифра — 0, 2, 4, 6 или 8</td>
+                    <td>148</td>
+                </tr>
+                <tr>
+                    <td>На 3</td>
+                    <td>Сумма цифр делится на 3</td>
+                    <td>123 (1+2+3=6)</td>
+                </tr>
+                <tr>
+                    <td>На 5</td>
+                    <td>Последняя цифра — 0 или 5</td>
+                    <td>235</td>
+                </tr>
+                <tr>
+                    <td>На 9</td>
+                    <td>Сумма цифр делится на 9</td>
+                    <td>729 (7+2+9=18)</td>
+                </tr>
+                <tr>
+                    <td>На 10</td>
+                    <td>Последняя цифра — 0</td>
+                    <td>350</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="example-result">
+            💡 Совет: чтобы проверить делимость на 3 или 9,
+            сложи все цифры числа!
+        </div>
+    </div>
+
+    <div class="lesson-card">
+        <h2>⭐ Простые и составные числа</h2>
+
+        <p>
+            <strong>Простое число</strong> имеет ровно два делителя:
+            1 и само себя.
+        </p>
+
+        <p>
+            Например: 2, 3, 5, 7, 11, 13.
+        </p>
+
+        <p>
+            <strong>Составное число</strong> имеет больше двух делителей.
+        </p>
+
+        <p>
+            Например: 4 (делители 1, 2, 4), 6, 8, 9, 10.
+        </p>
+
+        <div class="example-result">
+            Важно! Число 1 не является ни простым, ни составным.
+        </div>
+    </div>
+
+    <div class="lesson-card">
+        <h2>🧮 Проверь число сам!</h2>
+
+        <p>
+            Введи любое натуральное число и посмотри,
+            на какие числа оно делится без остатка.
+        </p>
+
+        <input
+            type="number"
+            id="div-number"
+            min="1"
+            step="1"
+            placeholder="Например, 120"
+        >
+
+        <button class="action-button" onclick="checkDivisibility()">
+            Проверить число
+        </button>
+
+        <div id="div-check-result" class="example-result" hidden></div>
+    </div>
+
+    <div class="lesson-card quiz-card">
+        <h2>🎯 Проверь свои знания!</h2>
+
+        <p id="div-quiz-progress">Вопрос 1 из 5</p>
+
+        <h3 id="div-quiz-question"></h3>
+
+        <div id="div-quiz-answers"></div>
+
+        <p id="div-quiz-feedback"></p>
+
+        <button
+            class="action-button"
+            id="div-next-question"
+            onclick="nextDivQuestion()"
+            hidden
+            >
+            Следующий вопрос
+        </button>
+
+        <div id="div-quiz-result" hidden>
+            <h3>Тест завершён!</h3>
+            <p id="div-quiz-score"></p>
+
+            <button class="action-button" onclick="restartDivQuiz()">
+                Пройти тест ещё раз
+            </button>
+        </div>
+    </div>
+
+</section>
+    </div>
+</section>
+    </main>
+
+    <footer>
+        <p>Учись с удовольствием!</p>
+        <p>Образовательный проект для учеников 5 - 6 классов</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

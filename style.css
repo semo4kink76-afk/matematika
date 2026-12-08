@@ -1,0 +1,397 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #eef4fb;
+    color: #183653;
+}
+
+header {
+    background: #153b60;
+    color: white;
+    text-align: center;
+    padding: 35px 15px;
+}
+
+header h1 {
+    font-size: 28px;
+    margin: 0 0 10px;
+}
+
+header p {
+    color: #d7e8f8;
+}
+
+main {
+    max-width: 900px;
+    min-height: 65vh;
+    margin: 35px auto;
+    padding: 20px;
+    text-align: center;
+}
+
+.topics {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.topic {
+    background: white;
+    padding: 25px 15px;
+    border-radius: 16px;
+    border: 2px solid #d9e5f2;
+    box-shadow: 0 4px 12px #18365315;
+    cursor: pointer;
+    font-family: Arial, sans-serif;
+    transition: 0.2s;
+}
+
+.topic:hover {
+    transform: translateY(-5px);
+    border-color: #3986c9;
+    box-shadow: 0 8px 18px #18365325;
+}
+
+.topic-number {
+    color: #3986c9;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.topic h3 {
+    color: #205b9a;
+    font-size: 20px;
+}
+
+.topic p {
+    color: #627b92;
+}
+
+.back-button {
+    display: block;
+    background: #153b60;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+.back-button:hover {
+    background: #28608f;
+}
+
+.topic-content {
+    background: white;
+    padding: 35px 20px;
+    border-radius: 18px;
+    box-shadow: 0 4px 15px #18365315;
+}
+
+#topic-number {
+    color: #3986c9;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.topic-message {
+    background: #eef4fb;
+    padding: 20px;
+    border-radius: 12px;
+    margin-top: 30px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    color: #627b92;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 600px) {
+    .topics {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    main {
+        padding: 15px;
+    }
+}
+/* Оформление учебного раздела */
+
+#combinatorics-learning {
+    text-align: left;
+    margin-top: 30px;
+}
+
+.lesson-card {
+    background: #f5f8fc;
+    border: 1px solid #d9e5f2;
+    border-radius: 15px;
+    padding: 22px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.lesson-card h3 {
+    color: #205b9a;
+    margin-top: 0;
+}
+
+.formula {
+    background: #153b60;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    border-radius: 12px;
+    font-size: 21px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.example-result {
+    background: #e3f3e9;
+    color: #21643d;
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+}
+
+.example-result strong {
+    font-size: 30px;
+}
+
+.quiz-card {
+    background: white;
+    border: 2px solid #3986c9;
+}
+
+#quiz-progress {
+    color: #627b92;
+    font-size: 14px;
+}
+
+.quiz-answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.answer-button {
+    padding: 15px;
+    background: #eef4fb;
+    border: 2px solid #d9e5f2;
+    border-radius: 10px;
+    font-size: 17px;
+    cursor: pointer;
+    color: #183653;
+}
+
+.answer-button:hover:not(:disabled) {
+    border-color: #3986c9;
+    background: #e0edfa;
+}
+
+.answer-button:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.answer-button.correct {
+    background: #dff3e5;
+    border-color: #39a365;
+}
+
+.answer-button.wrong {
+    background: #fce5e5;
+    border-color: #dc6565;
+}
+
+#quiz-feedback {
+    font-weight: bold;
+    min-height: 25px;
+}
+
+.action-button {
+    background: #205b9a;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 22px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.action-button:hover {
+    background: #153b60;
+}
+
+@media (max-width: 600px) {
+    .quiz-answers {
+        grid-template-columns: 1fr;
+    }
+
+    .lesson-card {
+        padding: 16px;
+    }
+}
+/* Схема комбинаторики */
+
+.combination-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.combination-grid div {
+    background: white;
+    border: 1px solid #d9e5f2;
+    padding: 14px 10px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+/* Уровни сложности */
+
+.level-buttons {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.level-button {
+    background: #eef4fb;
+    border: 2px solid #d9e5f2;
+    border-radius: 12px;
+    padding: 15px;
+    font-size: 16px;
+    cursor: pointer;
+    color: #183653;
+    transition: 0.2s;
+}
+
+.level-button:hover {
+    border-color: #3986c9;
+}
+
+.level-button.active {
+    background: #dcecff;
+    border-color: #205b9a;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .combination-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* ===== РАЗДЕЛ «ДЕЛИМОСТЬ ЧИСЕЛ» ===== */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin: 15px 0;
+}
+
+.divisibility-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.divisibility-table th,
+.divisibility-table td {
+    border: 1px solid #dce3ed;
+    padding: 12px;
+    text-align: left;
+    font-size: 14px;
+}
+
+.divisibility-table th {
+    background: #eaf1ff;
+    color: #234477;
+}
+
+.divisibility-table tr:nth-child(even) {
+    background: #f7f9fc;
+}
+
+#div-number {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px;
+    margin: 12px 0;
+    border: 2px solid #dce3ed;
+    border-radius: 10px;
+    font-size: 18px;
+}
+
+#div-number:focus {
+    outline: none;
+    border-color: #3978d5;
+}
+
+#div-check-result {
+    margin-top: 15px;
+    line-height: 1.6;
+}
+
+#div-quiz-answers {
+    display: grid;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+#div-quiz-answers button {
+    width: 100%;
+    padding: 13px;
+    border: 2px solid #dce3ed;
+    border-radius: 10px;
+    background: white;
+    cursor: pointer;
+    font-size: 16px;
+    text-align: left;
+}
+
+#div-quiz-answers button:hover {
+    background: #eef4ff;
+    border-color: #3978d5;
+}
+
+#div-quiz-feedback {
+    font-weight: bold;
+    line-height: 1.5;
+}
+
+#div-quiz-progress {
+    color: #55708f;
+    font-weight: bold;
+}
+
+@media (max-width: 600px) {
+    .divisibility-table th,
+    .divisibility-table td {
+        padding: 8px;
+        font-size: 12px;
+    }
+}
